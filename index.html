@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monito Monita Draw</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <div id="hero"></div>
+
+  <div class="panel">
+    <div class="setup">
+      <div class="col">
+        <div>
+          <h2>The party</h2>
+          <div class="fields">
+            <div><label for="group">Group name</label><input type="text" id="group" maxlength="40" autocomplete="off"></div>
+            <div class="two">
+              <div><label for="budget">Budget</label><input type="text" id="budget" maxlength="30" placeholder="₱300" autocomplete="off"></div>
+              <div><label for="date">Exchange date</label><input type="date" id="date"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2>Rules</h2>
+          <p class="note">Keep two people from drawing each other, such as a couple who already shop together.</p>
+          <div class="apart-form">
+            <div><label for="apart-a">Person</label><select id="apart-a"></select></div>
+            <span class="and" aria-hidden="true">and</span>
+            <div><label for="apart-b">Person</label><select id="apart-b"></select></div>
+            <button class="btn" id="apart-add" type="button">Keep apart</button>
+          </div>
+          <ul class="chips" id="apart-list" aria-label="People kept apart"></ul>
+          <label class="check" for="swap"><input type="checkbox" id="swap"> Allow two people to draw each other</label>
+        </div>
+      </div>
+      <div>
+        <h2>Who is playing <small id="count"></small></h2>
+        <p class="example" id="example-note">These are example names. Replace them with your group.</p>
+        <ul class="players" id="players"></ul>
+        <div class="row-actions">
+          <button class="btn" id="add" type="button">Add a person</button>
+          <button class="btn quiet" id="clear" type="button">Clear names</button>
+        </div>
+        <p class="note">The optional note, like "likes coffee", is shown to whoever draws that person.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawbar">
+    <button class="btn primary big" id="draw" type="button">Draw the names</button>
+    <p class="error" id="error" role="alert"></p>
+  </div>
+  <p class="foot">After the draw you get a private link for each person. This page never shows who drew whom, not even to you.</p>
+</div>
+<script src="/pets.js"></script>
+<script src="/common.js"></script>
+<script src="/create.js"></script>
+</body>
+</html>
